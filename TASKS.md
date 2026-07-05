@@ -140,13 +140,13 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 8 — Contact Section
 
-- [ ] Build `components/sections/Contact.tsx`:
+- [x] Build `components/sections/Contact.tsx`:
   - Heading + short closing line
   - Email link (opens mailto)
   - GitHub and LinkedIn icon links
   - Section anchor `id="contact"`
-- [ ] Wire into `app/page.tsx`
-- [ ] Commit: `feat: contact section`
+- [x] Wire into `app/page.tsx`
+- [x] Commit: `feat: contact section`
 
 ---
 
