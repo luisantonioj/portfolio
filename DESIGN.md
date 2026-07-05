@@ -74,6 +74,9 @@ The blue accent appears on: nav active state, CTA buttons, links on hover, and p
 > system monospace stack, avoiding an additional font dependency while
 > preserving the intended code-adjacent character.
 
+The social-sharing image uses the dark theme palette as a fixed brand surface.
+It is a static PNG so social crawlers receive a portable, exact rendering.
+
 ### Type Scale (Tailwind)
 
 | Role | Class | Size |

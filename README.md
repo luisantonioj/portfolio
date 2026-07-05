@@ -67,7 +67,8 @@ portfolio/
 ├── lib/
 │   └── data.ts             # All static content (projects, skills, experience)
 ├── public/
-│   └── assets/             # Images, OG image, favicon
+│   └── assets/
+│       └── og-image.png    # Social sharing image
 ├── docs/
 │   ├── CONTEXT.md
 │   ├── AGENTS.md

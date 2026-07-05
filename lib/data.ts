@@ -47,10 +47,15 @@ export interface SiteConfig {
   shortName: string
   tagline: string
   description: string
+  metadata: {
+    locale: string
+    imageAlt: string
+    imageUrl: string
+    keywords: string[]
+  }
   email: string
   github: string
   linkedin: string
-  url: string
   themeToggle: {
     toLight: string
     toDark: string
@@ -213,10 +218,22 @@ export const siteConfig: SiteConfig = {
   tagline: "I build software close to the people who use it.",
   description:
     "Computer Science student and full-stack developer building practical software grounded in real operational needs.",
+  metadata: {
+    locale: "en_US",
+    imageAlt: "Luis Antonio M. Jopia — full-stack developer portfolio",
+    imageUrl:
+      "https://raw.githubusercontent.com/luisantonioj/portfolio/main/public/assets/og-image.png",
+    keywords: [
+      "Luis Antonio Jopia",
+      "Full-stack developer",
+      "Software engineer",
+      "Next.js developer",
+      "Portfolio",
+    ],
+  },
   email: "luisantoniojopia@gmail.com",
   github: "https://github.com/luisantonioj",
   linkedin: "https://linkedin.com/in/luis-antonio-jopia-8b9549389",
-  url: "https://luisantonioj.vercel.app",
   themeToggle: {
     toLight: "Switch to light mode",
     toDark: "Switch to dark mode",

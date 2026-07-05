@@ -20,8 +20,35 @@ interface RootLayoutProps {
 }
 
 export const metadata: Metadata = {
-  title: siteConfig.name,
+  title: {
+    default: siteConfig.name,
+    template: `%s · ${siteConfig.shortName}`,
+  },
   description: siteConfig.description,
+  keywords: siteConfig.metadata.keywords,
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  openGraph: {
+    type: "website",
+    locale: siteConfig.metadata.locale,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    siteName: siteConfig.shortName,
+    images: [
+      {
+        url: siteConfig.metadata.imageUrl,
+        width: 1200,
+        height: 630,
+        alt: siteConfig.metadata.imageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [siteConfig.metadata.imageUrl],
+  },
 }
 
 export default function RootLayout({ children }: RootLayoutProps) {
