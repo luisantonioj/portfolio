@@ -128,13 +128,13 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 7 — Certifications Section
 
-- [ ] Build `components/sections/Certifications.tsx`:
+- [x] Build `components/sections/Certifications.tsx`:
   - Simple list layout
   - Name, issuer, date per row
   - Subtle dividers between items
   - Section anchor `id="certifications"`
-- [ ] Wire into `app/page.tsx`
-- [ ] Commit: `feat: certifications section`
+- [x] Wire into `app/page.tsx`
+- [x] Commit: `feat: certifications section`
 
 ---
 
