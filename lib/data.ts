@@ -56,6 +56,7 @@ export interface SiteConfig {
   email: string
   github: string
   linkedin: string
+  url: string
   themeToggle: {
     toLight: string
     toDark: string
@@ -234,6 +235,7 @@ export const siteConfig: SiteConfig = {
   email: "luisantoniojopia@gmail.com",
   github: "https://github.com/luisantonioj",
   linkedin: "https://linkedin.com/in/luis-antonio-jopia-8b9549389",
+  url: "https://portfolio-nine-puce-gmz1mdw9z6.vercel.app",
   themeToggle: {
     toLight: "Switch to light mode",
     toDark: "Switch to dark mode",

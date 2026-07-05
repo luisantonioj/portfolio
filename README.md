@@ -2,7 +2,7 @@
 
 > A minimalist, dark/light mode portfolio built to showcase software projects, experience, and skills — designed for recruiters, developers, and anyone who believes software should solve real problems.
 
-**Live Demo:** `[coming soon]`
+**Live Demo:** [portfolio-nine-puce-gmz1mdw9z6.vercel.app](https://portfolio-nine-puce-gmz1mdw9z6.vercel.app)
 **Built with:** Next.js 14 · TypeScript · Tailwind CSS · Framer Motion
 
 ---

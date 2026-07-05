@@ -20,6 +20,7 @@ interface RootLayoutProps {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.name,
     template: `%s · ${siteConfig.shortName}`,
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   openGraph: {
     type: "website",
+    url: siteConfig.url,
     locale: siteConfig.metadata.locale,
     title: siteConfig.name,
     description: siteConfig.description,

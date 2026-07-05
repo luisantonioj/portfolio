@@ -165,12 +165,12 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 10 — Deployment
 
-- [ ] Push to GitHub: `github.com/luisantonioj/portfolio`
-- [ ] Deploy to Vercel — connect repo, auto-deploy on `main`
-- [ ] Set custom domain if available
+- [x] Push to GitHub: `github.com/luisantonioj/portfolio`
+- [x] Deploy to Vercel — connect repo, auto-deploy on `main`
+- [x] Set custom domain if available — no custom domain provided; using the Vercel production URL
 - [x] Add `og:image` and meta tags in `app/layout.tsx` for social sharing
-- [ ] Test live URL on mobile and desktop
-- [ ] Update `README.md` with live demo link
+- [x] Test live URL on mobile and desktop
+- [x] Update `README.md` with live demo link
 - [x] Commit: `chore: deploy and meta tags`
 
 ---
