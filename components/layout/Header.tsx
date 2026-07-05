@@ -50,8 +50,11 @@ export default function Header() {
           aria-label={siteConfig.primaryNavigationLabel}
         >
           <ul className="flex min-w-max items-center justify-end gap-4 md:gap-5">
-            {siteConfig.navigation.map((item) => (
-              <li key={item.href}>
+            {siteConfig.navigation.map((item, index) => (
+              <li
+                key={item.href}
+                className={cn(index > 0 && index < 4 && "hidden md:block")}
+              >
                 <a
                   href={item.href}
                   className={cn(

@@ -73,14 +73,14 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 3 — Hero Section
 
-- [ ] Build `components/sections/Hero.tsx`:
+- [x] Build `components/sections/Hero.tsx`:
   - Name (large, bold)
   - Tagline (muted)
   - Two CTA buttons: "View Projects" (accent) + "Contact Me" (ghost)
   - Staggered Framer Motion entrance animation
-- [ ] Wire into `app/page.tsx`
-- [ ] Verify mobile layout at 375px
-- [ ] Commit: `feat: hero section`
+- [x] Wire into `app/page.tsx`
+- [x] Verify mobile layout at 375px
+- [x] Commit: `feat: hero section`
 
 ---
 
