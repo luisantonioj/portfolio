@@ -1,5 +1,7 @@
 # Local AI instructions
 AGENTS.md
+CONTEXT.md
+TASKS.md
 
 # Dependencies
 node_modules/
