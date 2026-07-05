@@ -38,14 +38,14 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 1 — Data Layer
 
-- [ ] Create `lib/data.ts` with all static content and typed interfaces:
+- [x] Create `lib/data.ts` with all static content and typed interfaces:
   - `Project[]` — title, description, stack, liveUrl, githubUrl, year
   - `Experience[]` — role, org, location, period, bullets[]
   - `SkillGroup[]` — category, skills[]
   - `Certification[]` — name, issuer, date
   - `SiteConfig` — name, tagline, email, github, linkedin
-- [ ] Populate all arrays with real data from CONTEXT.md
-- [ ] Commit: `feat: add static data layer`
+- [x] Populate all arrays with real data from CONTEXT.md
+- [x] Commit: `feat: add static data layer`
 
 ---
 
