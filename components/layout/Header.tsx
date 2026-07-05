@@ -14,25 +14,33 @@ export default function Header() {
       .map(({ href }) => document.querySelector<HTMLElement>(href))
       .filter((section): section is HTMLElement => section !== null)
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+    const updateActiveSection = () => {
+      const isAtPageBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2
 
-        if (visibleEntry) {
-          setActiveSection(`#${visibleEntry.target.id}`)
-        }
-      },
-      {
-        rootMargin: "-20% 0px -65%",
-        threshold: [0, 0.25, 0.5],
-      },
-    )
+      if (isAtPageBottom) {
+        const lastSection = sections.at(-1)
+        setActiveSection(lastSection ? `#${lastSection.id}` : "")
+        return
+      }
 
-    sections.forEach((section) => observer.observe(section))
+      const activationLine = window.innerHeight * 0.3
+      const currentSection = sections
+        .filter((section) => section.getBoundingClientRect().top <= activationLine)
+        .at(-1)
 
-    return () => observer.disconnect()
+      setActiveSection(currentSection ? `#${currentSection.id}` : "")
+    }
+
+    updateActiveSection()
+    window.addEventListener("scroll", updateActiveSection, { passive: true })
+    window.addEventListener("resize", updateActiveSection)
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection)
+      window.removeEventListener("resize", updateActiveSection)
+    }
   }, [])
 
   return (

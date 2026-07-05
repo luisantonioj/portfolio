@@ -152,14 +152,14 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 9 — Polish & Responsive QA
 
-- [ ] Review every section on mobile (375px) and desktop (1280px)
-- [ ] Check dark mode on all sections — ensure no hardcoded colors
-- [ ] Check all external links open in `_blank` with `rel="noopener noreferrer"`
-- [ ] Smooth scroll behavior: `html { scroll-behavior: smooth }` in globals
-- [ ] Verify all nav links scroll to correct section anchors
-- [ ] Check for layout shift on theme toggle
-- [ ] Run `npm run build` — zero errors, zero warnings
-- [ ] Commit: `style: responsive and dark mode polish`
+- [x] Review every section on mobile (375px) and desktop (1280px)
+- [x] Check dark mode on all sections — ensure no hardcoded colors
+- [x] Check all external links open in `_blank` with `rel="noopener noreferrer"`
+- [x] Smooth scroll behavior: `html { scroll-behavior: smooth }` in globals
+- [x] Verify all nav links scroll to correct section anchors
+- [x] Check for layout shift on theme toggle
+- [x] Run `npm run build` — zero errors, zero warnings
+- [x] Commit: `style: responsive and dark mode polish`
 
 ---
 
