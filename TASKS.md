@@ -51,23 +51,23 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 2 — Layout & Navigation
 
-- [ ] Build `components/layout/Header.tsx`:
+- [x] Build `components/layout/Header.tsx`:
   - Fixed top navigation
   - Blur background effect
   - Nav links: Projects, Experience, Skills, Certifications, Contact
   - Smooth scroll to section anchors
   - Active link highlight based on scroll position
-- [ ] Build `components/ui/ThemeToggle.tsx`:
+- [x] Build `components/ui/ThemeToggle.tsx`:
   - Sun / Moon icon toggle
   - Integrates with `next-themes`
-- [ ] Build `components/layout/Footer.tsx`:
+- [x] Build `components/layout/Footer.tsx`:
   - Simple: name + year + links
-- [ ] Build `app/layout.tsx`:
+- [x] Build `app/layout.tsx`:
   - Font setup
   - ThemeProvider wrapping
   - Header and Footer included
   - `suppressHydrationWarning` on `<html>`
-- [ ] Commit: `feat: add layout, header, and theme toggle`
+- [x] Commit: `feat: add layout, header, and theme toggle`
 
 ---
 

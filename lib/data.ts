@@ -32,6 +32,11 @@ export interface NavigationItem {
   href: string
 }
 
+export interface SocialLink {
+  label: string
+  href: string
+}
+
 export interface SectionCopy {
   label: string
   heading: string
@@ -46,6 +51,11 @@ export interface SiteConfig {
   github: string
   linkedin: string
   url: string
+  themeToggle: {
+    toLight: string
+    toDark: string
+  }
+  primaryNavigationLabel: string
   navigation: NavigationItem[]
   hero: {
     eyebrow: string
@@ -203,6 +213,11 @@ export const siteConfig: SiteConfig = {
   github: "https://github.com/luisantonioj",
   linkedin: "https://linkedin.com/in/luis-antonio-jopia-8b9549389",
   url: "https://luisantonioj.vercel.app",
+  themeToggle: {
+    toLight: "Switch to light mode",
+    toDark: "Switch to dark mode",
+  },
+  primaryNavigationLabel: "Primary navigation",
   navigation: [
     { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
@@ -240,3 +255,8 @@ export const siteConfig: SiteConfig = {
     },
   },
 }
+
+export const socialLinks: SocialLink[] = [
+  { label: "GitHub", href: siteConfig.github },
+  { label: "LinkedIn", href: siteConfig.linkedin },
+]

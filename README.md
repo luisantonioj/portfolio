@@ -56,6 +56,7 @@ portfolio/
 │   │   └── Contact.tsx
 │   ├── ui/
 │   │   ├── ThemeToggle.tsx
+│   │   ├── ThemeProvider.tsx
 │   │   ├── NavBar.tsx
 │   │   ├── ProjectCard.tsx
 │   │   ├── SkillBadge.tsx
