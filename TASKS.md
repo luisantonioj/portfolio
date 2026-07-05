@@ -86,17 +86,17 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 4 — Projects Section
 
-- [ ] Build `components/ui/ProjectCard.tsx`:
+- [x] Build `components/ui/ProjectCard.tsx`:
   - Title, description, stack tags (mono font), live link, GitHub link
   - Hover lift effect
   - Responsive card layout
-- [ ] Build `components/sections/Projects.tsx`:
+- [x] Build `components/sections/Projects.tsx`:
   - Section heading + label
   - Map over `projects` from `lib/data.ts`
   - `whileInView` entrance animation
   - Section anchor `id="projects"`
-- [ ] Wire into `app/page.tsx`
-- [ ] Commit: `feat: projects section`
+- [x] Wire into `app/page.tsx`
+- [x] Commit: `feat: projects section`
 
 ---
 

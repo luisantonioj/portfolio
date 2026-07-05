@@ -55,6 +55,10 @@ export interface SiteConfig {
     toLight: string
     toDark: string
   }
+  projectLinks: {
+    live: string
+    source: string
+  }
   primaryNavigationLabel: string
   navigation: NavigationItem[]
   hero: {
@@ -216,6 +220,10 @@ export const siteConfig: SiteConfig = {
   themeToggle: {
     toLight: "Switch to light mode",
     toDark: "Switch to dark mode",
+  },
+  projectLinks: {
+    live: "View live site",
+    source: "View source",
   },
   primaryNavigationLabel: "Primary navigation",
   navigation: [
