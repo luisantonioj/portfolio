@@ -114,15 +114,15 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 6 — Skills Section
 
-- [ ] Build `components/ui/SkillBadge.tsx`:
+- [x] Build `components/ui/SkillBadge.tsx`:
   - Pill/badge style with mono font
   - Hover: accent color border or text
-- [ ] Build `components/sections/Skills.tsx`:
+- [x] Build `components/sections/Skills.tsx`:
   - Grouped by category with category label
   - Wrap of badges per group
   - Section anchor `id="skills"`
-- [ ] Wire into `app/page.tsx`
-- [ ] Commit: `feat: skills section`
+- [x] Wire into `app/page.tsx`
+- [x] Commit: `feat: skills section`
 
 ---
 
