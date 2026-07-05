@@ -1,0 +1,186 @@
+# TASKS.md — Build Checklist
+
+Work through phases in order. Do not start Phase N+1 until Phase N is complete. Mark tasks `[x]` as you finish them.
+
+---
+
+## Phase 0 — Project Setup
+
+- [x] Initialize Next.js 14 project with TypeScript and Tailwind CSS
+  ```bash
+  npx create-next-app@latest portfolio --typescript --tailwind --app --src-dir --import-alias "@/*"
+  ```
+- [x] Install dependencies:
+  ```bash
+  npm install framer-motion next-themes
+  ```
+- [x] Configure `tailwind.config.ts`:
+  - Enable dark mode via `class` strategy
+  - Extend theme with Inter and Geist Mono font variables
+- [x] Set up `globals.css` with CSS custom properties for light and dark themes (see DESIGN.md)
+- [x] Set up `lib/utils.ts` with `cn()` helper using `clsx` + `tailwind-merge`
+  ```bash
+  npm install clsx tailwind-merge
+  ```
+- [x] Configure `next/font/google` for Inter in `app/layout.tsx`
+- [x] Create folder structure:
+  ```
+  components/sections/
+  components/ui/
+  components/layout/
+  lib/
+  public/assets/
+  ```
+- [x] Set up `next-themes` ThemeProvider in `app/layout.tsx`
+- [x] Commit: `chore: project setup and configuration`
+
+---
+
+## Phase 1 — Data Layer
+
+- [ ] Create `lib/data.ts` with all static content and typed interfaces:
+  - `Project[]` — title, description, stack, liveUrl, githubUrl, year
+  - `Experience[]` — role, org, location, period, bullets[]
+  - `SkillGroup[]` — category, skills[]
+  - `Certification[]` — name, issuer, date
+  - `SiteConfig` — name, tagline, email, github, linkedin
+- [ ] Populate all arrays with real data from CONTEXT.md
+- [ ] Commit: `feat: add static data layer`
+
+---
+
+## Phase 2 — Layout & Navigation
+
+- [ ] Build `components/layout/Header.tsx`:
+  - Fixed top navigation
+  - Blur background effect
+  - Nav links: Projects, Experience, Skills, Certifications, Contact
+  - Smooth scroll to section anchors
+  - Active link highlight based on scroll position
+- [ ] Build `components/ui/ThemeToggle.tsx`:
+  - Sun / Moon icon toggle
+  - Integrates with `next-themes`
+- [ ] Build `components/layout/Footer.tsx`:
+  - Simple: name + year + links
+- [ ] Build `app/layout.tsx`:
+  - Font setup
+  - ThemeProvider wrapping
+  - Header and Footer included
+  - `suppressHydrationWarning` on `<html>`
+- [ ] Commit: `feat: add layout, header, and theme toggle`
+
+---
+
+## Phase 3 — Hero Section
+
+- [ ] Build `components/sections/Hero.tsx`:
+  - Name (large, bold)
+  - Tagline (muted)
+  - Two CTA buttons: "View Projects" (accent) + "Contact Me" (ghost)
+  - Staggered Framer Motion entrance animation
+- [ ] Wire into `app/page.tsx`
+- [ ] Verify mobile layout at 375px
+- [ ] Commit: `feat: hero section`
+
+---
+
+## Phase 4 — Projects Section
+
+- [ ] Build `components/ui/ProjectCard.tsx`:
+  - Title, description, stack tags (mono font), live link, GitHub link
+  - Hover lift effect
+  - Responsive card layout
+- [ ] Build `components/sections/Projects.tsx`:
+  - Section heading + label
+  - Map over `projects` from `lib/data.ts`
+  - `whileInView` entrance animation
+  - Section anchor `id="projects"`
+- [ ] Wire into `app/page.tsx`
+- [ ] Commit: `feat: projects section`
+
+---
+
+## Phase 5 — Experience Section
+
+- [ ] Build `components/sections/Experience.tsx`:
+  - Timeline layout (vertical line left)
+  - Role, org, location, date, bullets
+  - `whileInView` entrance per item
+  - Section anchor `id="experience"`
+- [ ] Wire into `app/page.tsx`
+- [ ] Commit: `feat: experience section`
+
+---
+
+## Phase 6 — Skills Section
+
+- [ ] Build `components/ui/SkillBadge.tsx`:
+  - Pill/badge style with mono font
+  - Hover: accent color border or text
+- [ ] Build `components/sections/Skills.tsx`:
+  - Grouped by category with category label
+  - Wrap of badges per group
+  - Section anchor `id="skills"`
+- [ ] Wire into `app/page.tsx`
+- [ ] Commit: `feat: skills section`
+
+---
+
+## Phase 7 — Certifications Section
+
+- [ ] Build `components/sections/Certifications.tsx`:
+  - Simple list layout
+  - Name, issuer, date per row
+  - Subtle dividers between items
+  - Section anchor `id="certifications"`
+- [ ] Wire into `app/page.tsx`
+- [ ] Commit: `feat: certifications section`
+
+---
+
+## Phase 8 — Contact Section
+
+- [ ] Build `components/sections/Contact.tsx`:
+  - Heading + short closing line
+  - Email link (opens mailto)
+  - GitHub and LinkedIn icon links
+  - Section anchor `id="contact"`
+- [ ] Wire into `app/page.tsx`
+- [ ] Commit: `feat: contact section`
+
+---
+
+## Phase 9 — Polish & Responsive QA
+
+- [ ] Review every section on mobile (375px) and desktop (1280px)
+- [ ] Check dark mode on all sections — ensure no hardcoded colors
+- [ ] Check all external links open in `_blank` with `rel="noopener noreferrer"`
+- [ ] Smooth scroll behavior: `html { scroll-behavior: smooth }` in globals
+- [ ] Verify all nav links scroll to correct section anchors
+- [ ] Check for layout shift on theme toggle
+- [ ] Run `npm run build` — zero errors, zero warnings
+- [ ] Commit: `style: responsive and dark mode polish`
+
+---
+
+## Phase 10 — Deployment
+
+- [ ] Push to GitHub: `github.com/luisantonioj/portfolio`
+- [ ] Deploy to Vercel — connect repo, auto-deploy on `main`
+- [ ] Set custom domain if available
+- [ ] Add `og:image` and meta tags in `app/layout.tsx` for social sharing
+- [ ] Test live URL on mobile and desktop
+- [ ] Update `README.md` with live demo link
+- [ ] Commit: `chore: deploy and meta tags`
+
+---
+
+## Backlog (Post-Launch, Optional)
+
+- [ ] Add a blog section (MDX-based)
+- [ ] Add a "Now" page (what I'm currently working on)
+- [ ] Add resume PDF download button in hero
+- [ ] Add smooth page transition animations
+- [ ] Add an education section
+- [ ] Add GitHub activity or contribution stats widget
+- [ ] Internationalize (EN / Filipino)
