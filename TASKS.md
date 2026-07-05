@@ -102,13 +102,13 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ## Phase 5 — Experience Section
 
-- [ ] Build `components/sections/Experience.tsx`:
+- [x] Build `components/sections/Experience.tsx`:
   - Timeline layout (vertical line left)
   - Role, org, location, date, bullets
   - `whileInView` entrance per item
   - Section anchor `id="experience"`
-- [ ] Wire into `app/page.tsx`
-- [ ] Commit: `feat: experience section`
+- [x] Wire into `app/page.tsx`
+- [x] Commit: `feat: experience section`
 
 ---
 
