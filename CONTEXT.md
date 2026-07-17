@@ -64,7 +64,7 @@ This portfolio solves that by leading with clarity, showing real impact (250+ ev
 
 ### 3. Whack.io — Arduino-Based Interactive Game (2026)
 
-- **URL:** No live URL (hardware project)
+- **URL:** https://github.com/dlsl-jpcs/whackio-arduino
 - **Stack:** C++, Arduino Mega, hardware components
 - **Summary:** A two-player arcade system built from the ground up, with real-time button inputs, LED feedback, and score tracking. Deployed as a live event installation with 250+ participant engagements.
 
@@ -72,7 +72,7 @@ This portfolio solves that by leading with clarity, showing real impact (250+ ev
 
 - **URL:** github.com/luisantonioj/animo-quorum
 - **Stack:** React Native, Expo, TypeScript, Supabase
-- **Summary:** The official DLSL COMELEC mobile voting platform, with secure real-time voting, separate student and administrator experiences, announcements, and a community Q&A system.
+- **Summary:** The proposed DLSL COMELEC mobile voting platform, with secure real-time voting, separate student and administrator experiences, announcements, and a community Q&A system.
 - **Key details:** PostgreSQL Row Level Security, atomic voting RPCs, audit trail, encrypted session storage
 
 ### 5. Kalma — DDB Mobile App Challenge Prototype (2026)
@@ -91,7 +91,7 @@ This portfolio solves that by leading with clarity, showing real impact (250+ ev
 
 ### 7. MediSys — Healthcare Management Client (2025)
 
-- **URL:** github.com/mklshane/medisys-client
+- **URL:** medisys.vercel.app
 - **Stack:** React, Vite, Tailwind CSS, Axios
 - **Summary:** A role-based healthcare management client for patients, doctors, and administrators, covering appointments, medical records, and operational dashboards.
 - **Key details:** Appointment lifecycle management, protected role-based routes, searchable and filterable records
@@ -133,7 +133,7 @@ _September 2024 – June 2025_
 **Backend:** Node.js, Express.js
 **Databases:** Supabase, Firebase, Neon, PostgreSQL, MySQL, MongoDB
 **Hardware & IoT:** Arduino, ESP32, Node-RED
-**Tools & Platforms:** Git, GitHub, Vercel, Postman, VS Code, UiPath, ClickUp
+**Tools & Platforms:** Git, GitHub, Docker, Vercel, Postman, VS Code, UiPath, ClickUp
 
 ---
 
@@ -153,6 +153,12 @@ _September 2024 – June 2025_
 - Finalist, Ten Outstanding Junior College Students (2026)
 - Best Class Mayor (2024–2025)
 - Br. Gregory Refuerzo Scholarship Grant (2023–2027)
+
+**De La Salle Lipa** — STEM Strand (July 2021 – June 2023)
+
+- Graduated with Highest Honors | GWA: 98
+- St. Br. Benilde Romancon Awardee and Loyalty Awardee
+- Br. Gregory Refuerzo Scholarship Grant (2021–2023)
 
 ---
 

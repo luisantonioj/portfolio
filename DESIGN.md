@@ -165,6 +165,11 @@ Section heading (large, semibold)
 - Simple list — name, issuer, date
 - No cards needed — text rows with a subtle divider
 
+### Education
+- Place after Experience so the page moves from applied leadership to academic foundation, then technical skills
+- Use compact divided rows with program, school, location, dates, and no more than three high-signal distinctions
+- Keep current degree first; include prior education only when it carries meaningful honors or awards
+
 ### Contact Section
 - Simple: heading, one-liner, then icon links (email, GitHub, LinkedIn)
 - No contact form — direct links only

@@ -27,6 +27,14 @@ export interface Certification {
   date: string
 }
 
+export interface Education {
+  school: string
+  location: string
+  program: string
+  period: string
+  highlights: string[]
+}
+
 export interface NavigationItem {
   label: string
   href: string
@@ -75,6 +83,7 @@ export interface SiteConfig {
   sections: {
     projects: SectionCopy
     experience: SectionCopy
+    education: SectionCopy
     skills: SectionCopy
     certifications: SectionCopy
     contact: SectionCopy & {
@@ -113,6 +122,7 @@ export const projects: Project[] = [
     description:
       "A two-player arcade system built from the ground up, with real-time button inputs, LED feedback, and score tracking.",
     stack: ["C++", "Arduino Mega", "Hardware"],
+    githubUrl: "https://github.com/dlsl-jpcs/whackio-arduino",
     year: 2026,
     highlights: [
       "Live event installation",
@@ -122,7 +132,7 @@ export const projects: Project[] = [
   {
     title: "AnimoQuorum",
     description:
-      "The official mobile voting platform for DLSL COMELEC, built to make student elections secure, accessible, and engaging.",
+      "A proposed mobile voting platform for DLSL COMELEC, built to make student elections secure, accessible, and engaging.",
     stack: ["React Native", "Expo", "TypeScript", "Supabase"],
     githubUrl: "https://github.com/luisantonioj/animo-quorum",
     year: 2026,
@@ -160,6 +170,7 @@ export const projects: Project[] = [
     description:
       "A healthcare management web client connecting patients, doctors, and administrators through dedicated role-based workflows.",
     stack: ["React", "Vite", "Tailwind CSS", "Axios"],
+    liveUrl: "https://medisys.vercel.app",
     githubUrl: "https://github.com/mklshane/medisys-client",
     year: 2025,
     highlights: [
@@ -181,7 +192,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    role: "Head of Formation Ministry",
+    role: "Head of Formation Ministry, Pentacord",
     org: "Bukas Loob sa Diyos Lipa Youth Ministry",
     location: "Lipa, Batangas, Philippines",
     period: "September 2023 – June 2026",
@@ -197,6 +208,31 @@ export const experiences: Experience[] = [
     period: "September 2024 – June 2025",
     bullets: [
       "Mediated academic concerns for more than 20 students with faculty and administrators, improving communication.",
+    ],
+  },
+]
+
+export const education: Education[] = [
+  {
+    school: "De La Salle Lipa",
+    location: "Lipa City, Batangas",
+    program: "Bachelor of Science in Computer Science",
+    period: "August 2023 – Present",
+    highlights: [
+      "Dean's List, 2023–2026 · GWA: 3.57",
+      "Finalist, Ten Outstanding Junior College Students (2026) · Best Class Mayor (2024–2025)",
+      "Br. Gregory Refuerzo Scholarship Grant, 2023–2027",
+    ],
+  },
+  {
+    school: "De La Salle Lipa",
+    location: "Lipa City, Batangas",
+    program: "Science, Technology, Engineering, and Mathematics (STEM)",
+    period: "July 2021 – June 2023",
+    highlights: [
+      "Graduated with Highest Honors · GWA: 98",
+      "St. Br. Benilde Romancon Awardee · Loyalty Awardee",
+      "Br. Gregory Refuerzo Scholarship Grant, 2021–2023",
     ],
   },
 ]
@@ -234,6 +270,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       "Git",
       "GitHub",
+      "Docker",
       "Vercel",
       "Postman",
       "VS Code",
@@ -296,6 +333,7 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
+    { label: "Education", href: "#education" },
     { label: "Skills", href: "#skills" },
     { label: "Certifications", href: "#certifications" },
     { label: "Contact", href: "#contact" },
@@ -313,6 +351,10 @@ export const siteConfig: SiteConfig = {
     experience: {
       label: "Experience",
       heading: "Taking ownership beyond the code",
+    },
+    education: {
+      label: "Education",
+      heading: "A foundation built through learning and leadership",
     },
     skills: {
       label: "Toolkit",

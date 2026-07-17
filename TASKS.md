@@ -181,6 +181,6 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 - [ ] Add a "Now" page (what I'm currently working on)
 - [ ] Add resume PDF download button in hero
 - [ ] Add smooth page transition animations
-- [ ] Add an education section
+- [x] Add an education section
 - [ ] Add GitHub activity or contribution stats widget
 - [ ] Internationalize (EN / Filipino)

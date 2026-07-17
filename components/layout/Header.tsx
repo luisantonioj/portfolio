@@ -61,7 +61,11 @@ export default function Header() {
             {siteConfig.navigation.map((item, index) => (
               <li
                 key={item.href}
-                className={cn(index > 0 && index < 4 && "hidden md:block")}
+                className={cn(
+                  index > 0 &&
+                    index < siteConfig.navigation.length - 1 &&
+                    "hidden md:block",
+                )}
               >
                 <a
                   href={item.href}

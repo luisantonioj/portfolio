@@ -16,6 +16,7 @@ Insert updated about
 - **Responsive layout** — mobile-first, fluid across all breakpoints
 - **Project showcase** — with tech stack tags, live links, and GitHub links
 - **Experience timeline** — leadership, org involvement, and roles
+- **Education section** — academic distinctions, awards, and scholarships
 - **Skills grid** — grouped by category (languages, frontend, backend, tools)
 - **Certifications section** — compact, credential-forward
 - **Contact section** — email, GitHub, LinkedIn
@@ -48,6 +49,7 @@ portfolio/
 │   │   ├── Hero.tsx
 │   │   ├── Projects.tsx
 │   │   ├── Experience.tsx
+│   │   ├── Education.tsx
 │   │   ├── Skills.tsx
 │   │   ├── Certifications.tsx
 │   │   └── Contact.tsx
