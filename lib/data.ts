@@ -119,6 +119,54 @@ export const projects: Project[] = [
       "More than 250 participant engagements",
     ],
   },
+  {
+    title: "AnimoQuorum",
+    description:
+      "The official mobile voting platform for DLSL COMELEC, built to make student elections secure, accessible, and engaging.",
+    stack: ["React Native", "Expo", "TypeScript", "Supabase"],
+    githubUrl: "https://github.com/luisantonioj/animo-quorum",
+    year: 2026,
+    highlights: [
+      "Role-based student and administrator experiences with real-time results",
+      "Row Level Security and atomic voting transactions protect ballot integrity",
+    ],
+  },
+  {
+    title: "Kalma",
+    description:
+      "An offline-first mobile app prototype for the DDB Mobile App Challenge, helping Filipino youth learn, reflect, and find support without judgment.",
+    stack: ["JavaScript", "HTML", "CSS", "LocalStorage"],
+    githubUrl: "https://github.com/2xe2ipii/ddb-hackathon",
+    year: 2026,
+    highlights: [
+      "Interactive prevention education, PHQ-4 screening, and guided breathing",
+      "Private on-device data with Tagalog and accessibility controls",
+    ],
+  },
+  {
+    title: "Group Builder",
+    description:
+      "A conflict-aware event grouping PWA that replaces manual spreadsheet coordination for youth ministry facilitators.",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    githubUrl: "https://github.com/luisantonioj/group-builder",
+    year: 2026,
+    highlights: [
+      "Relationship mapping and fuzzy matching surface participant conflicts",
+      "Drag-and-drop group and room assignments with multi-organization support",
+    ],
+  },
+  {
+    title: "MediSys",
+    description:
+      "A healthcare management web client connecting patients, doctors, and administrators through dedicated role-based workflows.",
+    stack: ["React", "Vite", "Tailwind CSS", "Axios"],
+    githubUrl: "https://github.com/mklshane/medisys-client",
+    year: 2025,
+    highlights: [
+      "End-to-end appointment booking, review, scheduling, and completion flows",
+      "Medical records and operational dashboards tailored to each user role",
+    ],
+  },
 ]
 
 export const experiences: Experience[] = [
