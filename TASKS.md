@@ -175,6 +175,68 @@ Work through phases in order. Do not start Phase N+1 until Phase N is complete. 
 
 ---
 
+## Phase 11 — Scroll-Driven Visual Storytelling
+
+### 11.1 — Creative Direction & Content Contract
+
+- [ ] Finalize the interaction direction before implementation:
+  - Desktop: pair the active text item with a sticky visual stage inside each section
+  - Mobile: use a compact sticky visual stage bounded to its section so text remains readable
+  - Change visuals at meaningful content boundaries; do not use continuous parallax or decorative looping motion
+  - Highlight the active text item using restrained emphasis (foreground, border, or opacity), with no more than one accent treatment at a time
+- [ ] Update the Motion & Animation section in `DESIGN.md` with the approved scroll-story behavior before changing UI code
+- [ ] Define an image manifest in `lib/data.ts` so components contain no image paths or alt-text strings:
+  - Export a typed `PortfolioImage` interface with `src`, `alt`, `width`, `height`, and optional focal-position metadata
+  - Associate media with the hero, projects, experience, education, skills, and certifications data
+  - Allow an item to have one primary image and optional supporting images without requiring every item to use a gallery
+- [ ] Prepare the asset handoff and naming convention in `public/assets/portfolio/`:
+  - `portrait/portrait-primary.*`
+  - `projects/{project-slug}-01.*`
+  - `experience/{experience-slug}-01.*`
+  - `education/{education-slug}-01.*`
+  - `skills/{skill-group-slug}-01.*`
+  - `certifications/{certification-slug}-01.*`
+- [ ] Create an image inventory that maps every uploaded filename to its section/item, display order, alt text, and preferred crop; flag missing, duplicate, low-resolution, or sensitive images before implementation
+
+### 11.2 — Reusable Scroll-Story Foundation
+
+- [ ] Build a typed reusable scroll-story UI component rather than duplicating observer and animation logic across sections
+- [ ] Use `IntersectionObserver` or Framer Motion viewport hooks to determine the active content item without attaching an unthrottled scroll listener
+- [ ] Build the visual stage with `next/image`:
+  - Reserve aspect ratio and dimensions to prevent layout shift
+  - Use responsive `sizes`, lazy loading below the fold, and `priority` only for the hero portrait
+  - Use consistent section-specific crops with deliberate focal points
+- [ ] Animate image changes with a restrained opacity + small directional transition (300–400ms, maximum 500ms)
+- [ ] Keep active content and its image synchronized when scrolling in either direction
+- [ ] Add resilient states for missing images, image-load failures, single-image sections, and content with no assigned media
+- [ ] Add a `prefers-reduced-motion` mode that removes directional movement and uses an instant change or short crossfade
+
+### 11.3 — Section Integration
+
+- [ ] Add the portrait to the Hero as a deliberate identity element; keep the name, tagline, and CTAs dominant
+- [ ] Convert Projects into a scroll story where each active project highlights its corresponding product screenshot or device mockup
+- [ ] Add documentary images to Experience and Education, prioritizing people, events, leadership, and meaningful milestones over decorative stock imagery
+- [ ] Add curated Skills imagery only where it demonstrates the work (hardware builds, code in context, prototypes); keep skill names readable and avoid a logo wall
+- [ ] Add Certification previews carefully:
+  - Use cropped or redacted images when credentials contain private identifiers
+  - Keep credential name, issuer, and date available as text rather than embedding essential information only in an image
+- [ ] Ensure every section remains complete and understandable when images are unavailable or motion is disabled
+- [ ] Update `README.md` if new components or folders are introduced
+
+### 11.4 — Responsive, Accessibility & Performance QA
+
+- [ ] Test the bounded sticky behavior at 375px, 768px, and 1280px; verify it never covers navigation, active text, links, or section boundaries
+- [ ] Test touch scrolling on mobile for smoothness, accidental taps, orientation changes, and short viewport heights
+- [ ] Verify keyboard navigation and screen-reader reading order remain content-first and independent of the visual stage
+- [ ] Verify all meaningful images have specific alt text and decorative/supporting images use empty alt text
+- [ ] Check light and dark themes, high text zoom, and reduced-motion mode
+- [ ] Confirm there is no cumulative layout shift and no noticeable scroll jank on a mid-range mobile device
+- [ ] Optimize uploaded assets to WebP or AVIF where appropriate while retaining originals only when needed
+- [ ] Run `npm run build` with zero errors and perform a final live mobile/desktop review
+- [ ] Commit: `feat: add scroll-driven portfolio imagery`
+
+---
+
 ## Backlog (Post-Launch, Optional)
 
 - [ ] Add a blog section (MDX-based)
