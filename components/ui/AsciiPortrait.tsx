@@ -310,11 +310,7 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
                   alt={alt}
                   fill
                   sizes="(min-width: 768px) 260px, 80vw"
-                  className="object-cover object-top grayscale contrast-110"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-accent mix-blend-color opacity-40"
+                  className="object-cover object-top"
                 />
               </motion.div>
             )}

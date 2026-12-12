@@ -187,7 +187,7 @@ Section heading (large, semibold)
 
 ### Approved animations
 - **Hero:** per-letter name reveal, hand-drawn underline under "people", terminal-style `whoami` typewriter, count-up stats, live local-time badge
-- **Hero portrait:** live ASCII canvas in a small window frame (`luis.ascii` / `luis.jpg` toggle); glyphs compile in top-down, a blue lens and occasional scanline add motion; the photo view is grayscale with a blue duotone
+- **Hero portrait:** live ASCII canvas in a small window frame (`luis.ascii` / `luis.jpg` toggle); glyphs compile in top-down, a blue lens and occasional scanline add motion; the photo view shows the original full-color photo
 - **Hero background:** faded dot grid with an accent spotlight that follows the pointer and one slow, blurred accent orb
 - **Header:** hides on scroll down and returns on scroll up, sliding active-link pill, accent scroll-progress line
 - **Section headers:** numbered label with a drawn rule and word-by-word heading reveal
