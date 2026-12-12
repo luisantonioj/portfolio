@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+  --font-geist-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
   --background: #ffffff;
   --foreground: #0a0a0a;
   --muted: #6b7280;
@@ -37,4 +38,168 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+body {
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--foreground);
+}
+
+/* ---------- Hero interactive grid ---------- */
+.hero-grid {
+  --spot-x: 70%;
+  --spot-y: 30%;
+  --spot-o: 0;
+  mask-image: radial-gradient(
+    ellipse 70% 65% at 50% 45%,
+    #000 40%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 65% at 50% 45%,
+    #000 40%,
+    transparent 100%
+  );
+}
+
+.hero-grid-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+.hero-grid-spot {
+  opacity: var(--spot-o);
+  transition: opacity 600ms ease;
+  background-image: radial-gradient(var(--accent) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(
+    180px circle at var(--spot-x) var(--spot-y),
+    #000,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    180px circle at var(--spot-x) var(--spot-y),
+    #000,
+    transparent 75%
+  );
+}
+
+.hero-grid-orb {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 70%
+  );
+  filter: blur(40px);
+  animation: orb-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-60px, 40px, 0) scale(1.15);
+  }
+}
+
+/* ---------- Project card spotlight ---------- */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--card-x, 50%) var(--card-y, 50%),
+    var(--accent),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--card-x, 50%) var(--card-y, 50%),
+    color-mix(in srgb, var(--accent) 7%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-grid-orb,
+  .marquee-track,
+  .animate-caret,
+  .animate-ping-slow {
+    animation: none !important;
+  }
+
+  .hero-grid-spot {
+    display: none;
+  }
 }

@@ -12,6 +12,8 @@ Insert updated about
 
 ## Features
 
+- **Coded portrait** — the hero photo rendered as live ASCII on a canvas: characters compile in, an x-ray lens reveals the real photo under the cursor, and a toggle reveals the original photo
+- **Interactive motion layer** — pointer-reactive hero grid, typewriter `whoami`, count-up stats, magnetic buttons, spotlight project cards, scroll-drawn timeline, and a scroll-progress header (all honor reduced-motion)
 - **Dark / Light mode** — system-aware with manual toggle
 - **Responsive layout** — mobile-first, fluid across all breakpoints
 - **Project showcase** — with tech stack tags, live links, and GitHub links
