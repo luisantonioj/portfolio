@@ -9,7 +9,8 @@ import { portraitAscii } from "@/lib/portrait-ascii"
 // Density ramp, lightest to densest. Code-ish glyphs give it a "compiled" feel.
 const RAMP = " .,:;-~=+<>/{}*#%&@"
 const GLITCH = "01{}<>/\\;:=+*#$&"
-const LENS_RADIUS = 64
+const LENS_RADIUS = 58
+const PHOTO_SRC = "/assets/portfolio/portrait/portrait-primary.webp"
 const FONT = "ui-monospace, SFMono-Regular, Menlo, monospace"
 
 interface Palette {
@@ -46,7 +47,7 @@ interface PortraitProps {
 
 /**
  * Luis's portrait rendered as live ASCII on a canvas. Characters "compile" in
- * on load, a blue debug lens follows the pointer, and a scanline sweeps past
+ * on load, an x-ray lens reveals the real photo under the pointer, and a scanline sweeps past
  * now and then. A toggle reveals the real photo.
  */
 export default function AsciiPortrait({ alt }: PortraitProps) {
@@ -85,6 +86,11 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
     let cellH = 0
     let dpr = 1
     let pointer: { x: number; y: number } | null = null
+    let lensCenter: { x: number; y: number } | null = null
+    let lensRadius = 0
+    const photo = new window.Image()
+    photo.src = PHOTO_SRC
+    photo.onload = () => kick()
     let visible = true
     let frame = 0
     const start = performance.now()
@@ -121,7 +127,6 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
       }
 
       const scanY = reduceMotion ? -1 : ((t % 7) / 2.2) * rows
-      const lensR2 = LENS_RADIUS * LENS_RADIUS
 
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
@@ -157,20 +162,6 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
             alpha = Math.max(alpha, 0.85)
           }
 
-          if (pointer) {
-            const dx = cx - pointer.x
-            const dy = cy - pointer.y
-            const d2 = dx * dx + dy * dy
-            if (d2 < lensR2) {
-              const k = 1 - Math.sqrt(d2) / LENS_RADIUS
-              mix = Math.max(mix, Math.min(1, k * 1.6))
-              alpha = Math.max(alpha, 0.5 + k * 0.5)
-              if (!reduceMotion && k > 0.55 && Math.random() < 0.08) {
-                char = GLITCH[Math.floor(Math.random() * GLITCH.length)]
-              }
-            }
-          }
-
           const r = fgRgb[0] + (accentRgb[0] - fgRgb[0]) * mix
           const g = fgRgb[1] + (accentRgb[1] - fgRgb[1]) * mix
           const b = fgRgb[2] + (accentRgb[2] - fgRgb[2]) * mix
@@ -185,6 +176,61 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
             lastScale = scale
           }
           ctx.fillText(char, cx, cy)
+        }
+      }
+
+      // X-ray lens: the real photo shows through a circle under the cursor.
+      const lensTarget = pointer ? LENS_RADIUS : 0
+      lensRadius = reduceMotion
+        ? lensTarget
+        : lensRadius + (lensTarget - lensRadius) * 0.2
+      if (
+        lensRadius > 0.5 &&
+        lensCenter &&
+        photo.complete &&
+        photo.naturalWidth
+      ) {
+        const { x: lx, y: ly } = lensCenter
+        ctx.save()
+        ctx.beginPath()
+        ctx.arc(lx, ly, lensRadius, 0, Math.PI * 2)
+        ctx.clip()
+        ctx.clearRect(
+          lx - lensRadius,
+          ly - lensRadius,
+          lensRadius * 2,
+          lensRadius * 2,
+        )
+        ctx.drawImage(photo, 0, 0, width, cellH * rows)
+        ctx.restore()
+
+        ctx.beginPath()
+        ctx.arc(lx, ly, lensRadius, 0, Math.PI * 2)
+        ctx.strokeStyle = `rgb(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]})`
+        ctx.lineWidth = 1.5
+        ctx.stroke()
+
+        // Crosshair ticks + label, like an inspector tool.
+        ctx.beginPath()
+        for (const [dx, dy] of [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ]) {
+          ctx.moveTo(lx + dx * (lensRadius - 5), ly + dy * (lensRadius - 5))
+          ctx.lineTo(lx + dx * (lensRadius + 5), ly + dy * (lensRadius + 5))
+        }
+        ctx.stroke()
+        if (lensRadius > LENS_RADIUS * 0.8) {
+          ctx.font = `600 10px ${FONT}`
+          ctx.textAlign = "left"
+          ctx.fillStyle = `rgb(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]})`
+          ctx.fillText(
+            "<img src>",
+            lx + lensRadius * 0.72,
+            ly - lensRadius * 0.78,
+          )
         }
       }
     }
@@ -228,6 +274,7 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
     const onMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect()
       pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top }
+      lensCenter = pointer
       if (reduceMotion) kick()
     }
     const onLeave = () => {
@@ -306,7 +353,7 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Image
-                  src="/assets/portfolio/portrait/portrait-primary.webp"
+                  src={PHOTO_SRC}
                   alt={alt}
                   fill
                   sizes="(min-width: 768px) 260px, 80vw"
@@ -321,7 +368,7 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
           <span>
             {portraitAscii.cols}×{portraitAscii.rows} · utf-8
           </span>
-          <span className="hidden sm:inline">hover to debug</span>
+          <span className="hidden sm:inline">hover to x-ray</span>
         </div>
       </div>
     </figure>
