@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 
+import AsciiPortrait from "@/components/ui/AsciiPortrait"
 import CountUp from "@/components/ui/CountUp"
 import InteractiveGrid from "@/components/ui/InteractiveGrid"
 import LocalTime from "@/components/ui/LocalTime"
@@ -90,97 +91,113 @@ export default function Hero() {
         initial="hidden"
         animate="visible"
       >
-        <motion.div
-          className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted"
-          variants={item}
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 backdrop-blur-sm">
-            <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping-slow rounded-full bg-accent" />
-              <span className="relative inline-flex size-2 rounded-full bg-accent" />
-            </span>
-            {siteConfig.hero.location} ·{" "}
-            <LocalTime timeZone={siteConfig.hero.timeZone} />
-          </span>
-          <span>{siteConfig.hero.eyebrow}</span>
-        </motion.div>
-
-        <h1 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-6xl">
-          <span className="sr-only">{siteConfig.name}</span>
-          <motion.span
-            aria-hidden="true"
-            className="block"
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.025 } },
-            }}
-          >
-            {nameWords.map((word, wordIndex) => (
-              <span
-                key={`${word}-${wordIndex}`}
-                className="inline-block whitespace-nowrap"
-              >
-                {word.split("").map((char, charIndex) => (
-                  <motion.span
-                    key={`${char}-${charIndex}`}
-                    className="inline-block origin-bottom-left"
-                    variants={letter}
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-                {wordIndex < nameWords.length - 1 && (
-                  <span className="inline-block">&nbsp;</span>
-                )}
+        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-8">
+          <div className="min-w-0">
+            <motion.div
+              className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted"
+              variants={item}
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 backdrop-blur-sm">
+                <span className="relative flex size-2" aria-hidden="true">
+                  <span className="absolute inline-flex size-full animate-ping-slow rounded-full bg-accent" />
+                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                </span>
+                {siteConfig.hero.location} ·{" "}
+                <LocalTime timeZone={siteConfig.hero.timeZone} />
               </span>
-            ))}
-          </motion.span>
-        </h1>
+              <span>{siteConfig.hero.eyebrow}</span>
+            </motion.div>
 
-        <motion.p
-          className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
-          variants={item}
-        >
-          <Tagline text={siteConfig.tagline} />
-        </motion.p>
-
-        <motion.p className="mt-5 font-mono text-sm text-muted" variants={item}>
-          <span className="text-accent">~</span> $ whoami{" "}
-          <span className="text-muted">→</span>{" "}
-          <RotatingText words={siteConfig.hero.roles} />
-        </motion.p>
-
-        <motion.div
-          className="mt-9 flex flex-wrap items-center gap-3"
-          variants={item}
-        >
-          <Magnetic>
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              {siteConfig.hero.primaryCta}
-              <svg
+            <h1 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-5xl">
+              <span className="sr-only">{siteConfig.name}</span>
+              <motion.span
                 aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                className="block"
+                variants={{
+                  hidden: {},
+                  visible: { transition: { staggerChildren: 0.025 } },
+                }}
               >
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </a>
-          </Magnetic>
-          <Magnetic>
-            <a
-              href="#contact"
-              className="inline-flex rounded-lg border border-border bg-background/70 px-5 py-3 text-sm font-semibold text-foreground backdrop-blur-sm transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                {nameWords.map((word, wordIndex) => (
+                  <span
+                    key={`${word}-${wordIndex}`}
+                    className="inline-block whitespace-nowrap"
+                  >
+                    {word.split("").map((char, charIndex) => (
+                      <motion.span
+                        key={`${char}-${charIndex}`}
+                        className="inline-block origin-bottom-left"
+                        variants={letter}
+                      >
+                        {char}
+                      </motion.span>
+                    ))}
+                    {wordIndex < nameWords.length - 1 && (
+                      <span className="inline-block">&nbsp;</span>
+                    )}
+                  </span>
+                ))}
+              </motion.span>
+            </h1>
+
+            <motion.p
+              className="mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
+              variants={item}
             >
-              {siteConfig.hero.secondaryCta}
-            </a>
-          </Magnetic>
-        </motion.div>
+              <Tagline text={siteConfig.tagline} />
+            </motion.p>
+
+            <motion.p
+              className="mt-5 font-mono text-sm text-muted"
+              variants={item}
+            >
+              <span className="text-accent">~</span> $ whoami{" "}
+              <span className="text-muted">→</span>{" "}
+              <RotatingText words={siteConfig.hero.roles} />
+            </motion.p>
+
+            <motion.div
+              className="mt-9 flex flex-wrap items-center gap-3"
+              variants={item}
+            >
+              <Magnetic>
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-background transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  {siteConfig.hero.primaryCta}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  >
+                    <path d="M12 5v14M6 13l6 6 6-6" />
+                  </svg>
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="inline-flex rounded-lg border border-border bg-background/70 px-5 py-3 text-sm font-semibold text-foreground backdrop-blur-sm transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  {siteConfig.hero.secondaryCta}
+                </a>
+              </Magnetic>
+            </motion.div>
+          </div>
+
+          <motion.div
+            className="mx-auto w-full max-w-[19rem] md:max-w-none"
+            initial={{ opacity: 0, scale: 0.96, rotate: 2 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 0.8, delay: 0.5, ease }}
+          >
+            <AsciiPortrait alt={siteConfig.hero.portraitAlt} />
+          </motion.div>
+        </div>
 
         <motion.dl
           className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-8 sm:grid-cols-4"
@@ -206,24 +223,6 @@ export default function Hero() {
           ))}
         </motion.dl>
       </motion.div>
-
-      <motion.a
-        href="#projects"
-        aria-label="Scroll to projects"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent md:flex"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.6 }}
-      >
-        scroll
-        <span className="relative h-8 w-px overflow-hidden bg-border">
-          <motion.span
-            className="absolute inset-x-0 top-0 h-3 bg-accent"
-            animate={{ y: [-12, 32] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </span>
-      </motion.a>
     </section>
   )
 }

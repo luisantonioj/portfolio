@@ -87,6 +87,7 @@ export interface SiteConfig {
     secondaryCta: string
     location: string
     timeZone: string
+    portraitAlt: string
     roles: string[]
     stats: HeroStat[]
   }
@@ -347,6 +348,8 @@ export const siteConfig: SiteConfig = {
     secondaryCta: "Contact Me",
     location: "Batangas, PH",
     timeZone: "Asia/Manila",
+    portraitAlt:
+      "Portrait of Luis Antonio Jopia smiling with arms crossed, rendered as ASCII art",
     roles: [
       "full-stack developer",
       "IoT tinkerer",
