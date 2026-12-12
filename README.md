@@ -12,6 +12,7 @@ Insert updated about
 
 ## Features
 
+- **Interactive motion layer** — pointer-reactive hero grid, typewriter `whoami`, count-up stats, magnetic buttons, spotlight project cards, scroll-drawn timeline, and a scroll-progress header (all honor reduced-motion)
 - **Dark / Light mode** — system-aware with manual toggle
 - **Responsive layout** — mobile-first, fluid across all breakpoints
 - **Project showcase** — with tech stack tags, live links, and GitHub links

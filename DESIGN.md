@@ -179,24 +179,27 @@ Section heading (large, semibold)
 ## Motion & Animation
 
 ### Principles
-- Animations should be **functional** — they orient the user, not entertain them
-- Max duration: 500ms. Prefer 300–400ms.
-- Easing: `ease-out` for entrances, `ease-in-out` for toggles
+- Motion gives the site its personality, but it never hides or delays content
+- Entrances: 300–600ms with a soft `cubic-bezier(0.22, 1, 0.36, 1)` ease-out
+- Hover micro-interactions: springs or 150–300ms transitions
+- Everything respects `prefers-reduced-motion` (site-wide `MotionConfig reducedMotion="user"` plus CSS fallbacks)
+- The single blue accent still carries every highlight; motion never introduces new colors
 
 ### Approved animations
-- **Section entrance:** fade in + slide up (`opacity: 0 → 1`, `y: 20 → 0`) using `whileInView` with `once: true`
-- **Hero:** staggered fade-in of name, tagline, CTAs
-- **Card hover:** `translateY(-2px)` + border color shift via CSS transition
-- **Theme toggle:** smooth icon swap
-- **Nav links:** color transition `duration-150`
+- **Hero:** per-letter name reveal, hand-drawn underline under "people", terminal-style `whoami` typewriter, count-up stats, live local-time badge
+- **Hero background:** faded dot grid with an accent spotlight that follows the pointer and one slow, blurred accent orb
+- **Header:** hides on scroll down and returns on scroll up, sliding active-link pill, accent scroll-progress line
+- **Section headers:** numbered label with a drawn rule and word-by-word heading reveal
+- **Toolkit marquee:** slow, decorative, pauses on hover
+- **Project cards:** pointer-following accent border glow and a ≤2° tilt
+- **Experience:** timeline line draws as you scroll, dots fill when reached
+- **Magnetic CTAs and social links**, copy-email feedback, animated theme-toggle icon swap
 
 ### What to avoid
-- Parallax scrolling
-- Scroll-triggered scale transforms
-- Looping animations anywhere
-- Page transitions (keep it simple)
-
----
+- Parallax on content or text
+- Animations longer than ~1.5s (count-ups are the ceiling)
+- Motion that moves text while someone is reading it
+- Page transitions (keep it a single, fast page)
 
 ## Responsive Behavior
 
