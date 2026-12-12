@@ -50,6 +50,12 @@ export interface SectionCopy {
   heading: string
 }
 
+export interface HeroStat {
+  value: number
+  suffix?: string
+  label: string
+}
+
 export interface SiteConfig {
   name: string
   shortName: string
@@ -79,6 +85,10 @@ export interface SiteConfig {
     eyebrow: string
     primaryCta: string
     secondaryCta: string
+    location: string
+    timeZone: string
+    roles: string[]
+    stats: HeroStat[]
   }
   sections: {
     projects: SectionCopy
@@ -252,14 +262,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: "Databases",
-    skills: [
-      "Supabase",
-      "Firebase",
-      "Neon",
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-    ],
+    skills: ["Supabase", "Firebase", "Neon", "PostgreSQL", "MySQL", "MongoDB"],
   },
   {
     category: "Hardware & IoT",
@@ -339,9 +342,23 @@ export const siteConfig: SiteConfig = {
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    eyebrow: "CS student · Full-stack developer · Batangas, Philippines",
+    eyebrow: "CS student · Full-stack developer",
     primaryCta: "View Projects",
     secondaryCta: "Contact Me",
+    location: "Batangas, PH",
+    timeZone: "Asia/Manila",
+    roles: [
+      "full-stack developer",
+      "IoT tinkerer",
+      "student leader",
+      "builder for real people",
+    ],
+    stats: [
+      { value: 7, label: "projects shipped" },
+      { value: 250, suffix: "+", label: "event engagements" },
+      { value: 200, suffix: "+", label: "youth served" },
+      { value: 3, label: "years on the Dean’s List" },
+    ],
   },
   sections: {
     projects: {
