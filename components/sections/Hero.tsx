@@ -91,7 +91,7 @@ export default function Hero() {
         initial="hidden"
         animate="visible"
       >
-        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-8">
+        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-8">
           <div className="min-w-0">
             <motion.div
               className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted"
@@ -190,7 +190,7 @@ export default function Hero() {
           </div>
 
           <motion.div
-            className="mx-auto w-full max-w-[19rem] md:max-w-none"
+            className="mx-auto w-full max-w-[20rem] md:max-w-none"
             initial={{ opacity: 0, scale: 0.96, rotate: 2 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, delay: 0.5, ease }}

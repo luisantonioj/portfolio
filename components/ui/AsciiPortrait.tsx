@@ -10,6 +10,7 @@ import { portraitAscii } from "@/lib/portrait-ascii"
 const RAMP = " .,:;-~=+<>/{}*#%&@"
 const GLITCH = "01{}<>/\\;:=+*#$&"
 const LENS_RADIUS = 64
+const FONT = "ui-monospace, SFMono-Regular, Menlo, monospace"
 
 interface Palette {
   fg: string
@@ -103,7 +104,9 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
       const t = (now - start) / 1000
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, width, cellH * rows)
-      ctx.font = `${cellW / 0.6}px ui-monospace, SFMono-Regular, Menlo, monospace`
+      const fontBase = cellW / 0.6
+      const gap = Math.min(0.6, cellW * 0.12)
+      let lastScale = -1
       ctx.textBaseline = "middle"
       ctx.textAlign = "center"
 
@@ -132,7 +135,11 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
           const density = palette.dark ? level : 15 - level
           const rampIndex = 1 + Math.round((density / 15) * (RAMP.length - 2))
           let char = RAMP[rampIndex]
-          let alpha = 0.42 + (density / 15) * 0.58
+          // Tone drives opacity strongly so the glyphs read as a photo.
+          const tone = density / 15
+          let alpha = 0.04 + Math.pow(tone, palette.dark ? 0.8 : 0.85) * 0.96
+          // Glyph size also follows tone, like a halftone made of code.
+          const scale = 0.85 + tone * 0.3
           let mix = 0 // 0 = foreground, 1 = accent
 
           if (!reduceMotion && t < settle[index]) {
@@ -167,7 +174,16 @@ export default function AsciiPortrait({ alt }: PortraitProps) {
           const r = fgRgb[0] + (accentRgb[0] - fgRgb[0]) * mix
           const g = fgRgb[1] + (accentRgb[1] - fgRgb[1]) * mix
           const b = fgRgb[2] + (accentRgb[2] - fgRgb[2]) * mix
-          ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${alpha})`
+          const rgb = `${r | 0},${g | 0},${b | 0}`
+          // Pixel layer: a tone-filled cell keeps the face recognizable.
+          ctx.fillStyle = `rgba(${rgb},${alpha * 0.62})`
+          ctx.fillRect(x * cellW, y * cellH + gap, cellW - gap, cellH - gap * 2)
+          // Code layer: the glyph engraved on top of each pixel.
+          ctx.fillStyle = `rgba(${rgb},${Math.min(1, alpha + 0.22)})`
+          if (scale !== lastScale) {
+            ctx.font = `600 ${(fontBase * scale).toFixed(2)}px ${FONT}`
+            lastScale = scale
+          }
           ctx.fillText(char, cx, cy)
         }
       }
