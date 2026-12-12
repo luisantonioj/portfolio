@@ -4,6 +4,8 @@ import { Inter } from "next/font/google"
 
 import Footer from "@/components/layout/Footer"
 import Header from "@/components/layout/Header"
+import ConsoleGreeting from "@/components/ui/ConsoleGreeting"
+import MotionProvider from "@/components/ui/MotionProvider"
 import ThemeProvider from "@/components/ui/ThemeProvider"
 import { siteConfig } from "@/lib/data"
 
@@ -55,16 +57,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html
-      lang="en"
-      className={inter.variable}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">
         <ThemeProvider>
-          <Header />
-          {children}
-          <Footer />
+          <MotionProvider>
+            <a
+              href="#projects"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-background"
+            >
+              Skip to content
+            </a>
+            <Header />
+            {children}
+            <Footer />
+            <ConsoleGreeting />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>
